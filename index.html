@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIMAJU - SD Negeri 7 Madurejo</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  #simaju-app * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  #simaju-app {
+    font-family: 'Nunito', sans-serif;
+    background: #ffffff;
+    width: 100%;
+    padding: 36px 16px 48px;
+  }
+
+  /* HEADER */
+  #simaju-app .sim-header { text-align: center; margin-bottom: 36px; }
+
+  #simaju-app .sim-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #1a56db, #0ea5e9);
+    border-radius: 14px;
+    padding: 10px 22px;
+    margin-bottom: 12px;
+  }
+
+  #simaju-app .sim-brand-logo {
+    font-size: 22px; font-weight: 900;
+    color: #fff; letter-spacing: 2px; line-height: 1;
+  }
+
+  #simaju-app .sim-brand-divider {
+    width: 1px; height: 22px;
+    background: rgba(255,255,255,0.35);
+  }
+
+  #simaju-app .sim-brand-sub {
+    font-size: 10px; font-weight: 700;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 0.5px; line-height: 1.4;
+    text-align: left;
+  }
+
+  #simaju-app .sim-school {
+    font-size: 13px; font-weight: 700; color: #64748b;
+  }
+
+  #simaju-app .sim-divider {
+    width: 50px; height: 3px;
+    background: linear-gradient(90deg, #1a56db, #0ea5e9);
+    border-radius: 10px; margin: 10px auto 0;
+  }
+
+  /* GRID */
+  #simaju-app .sim-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  /* CARD */
+  #simaju-app .sim-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    background: #ffffff;
+    border: 1.5px solid #e8f0fe;
+    border-radius: 18px;
+    padding: 26px 14px 22px;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    animation: simFadeUp 0.5s ease both;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+
+  #simaju-app .sim-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 36px rgba(0,0,0,0.10);
+    border-color: var(--c-border, #c7d7fd);
+  }
+
+  /* ICON */
+  #simaju-app .sim-icon-wrap {
+    width: 80px; height: 80px;
+    border-radius: 22px;
+    background: var(--c-bg, #eef3ff);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 14px;
+    font-size: 38px;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  #simaju-app .sim-card:hover .sim-icon-wrap { transform: scale(1.1); }
+
+  /* LABEL */
+  #simaju-app .sim-label {
+    font-size: 11.5px; font-weight: 800; color: #1e293b;
+    line-height: 1.35; text-transform: uppercase; letter-spacing: 0.2px;
+  }
+
+  /* COLORS */
+  #simaju-app .cc-blue   { --c-bg:#dbeafe; --c-border:#93c5fd; }
+  #simaju-app .cc-amber  { --c-bg:#fef3c7; --c-border:#fcd34d; }
+  #simaju-app .cc-green  { --c-bg:#d1fae5; --c-border:#6ee7b7; }
+  #simaju-app .cc-rose   { --c-bg:#ffe4e6; --c-border:#fda4af; }
+  #simaju-app .cc-purple { --c-bg:#ede9fe; --c-border:#c4b5fd; }
+  #simaju-app .cc-orange { --c-bg:#ffedd5; --c-border:#fdba74; }
+  #simaju-app .cc-teal   { --c-bg:#ccfbf1; --c-border:#5eead4; }
+
+
+
+  /* ANIMATION */
+  @keyframes simFadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  #simaju-app .sim-card:nth-child(1) { animation-delay: 0.05s; }
+  #simaju-app .sim-card:nth-child(2) { animation-delay: 0.10s; }
+  #simaju-app .sim-card:nth-child(3) { animation-delay: 0.15s; }
+  #simaju-app .sim-card:nth-child(4) { animation-delay: 0.20s; }
+  #simaju-app .sim-card:nth-child(5) { animation-delay: 0.25s; }
+  #simaju-app .sim-card:nth-child(6) { animation-delay: 0.30s; }
+  #simaju-app .sim-card:nth-child(7) { animation-delay: 0.35s; }
+
+  /* FOOTER */
+  #simaju-app .sim-footer {
+    text-align: center; margin-top: 28px;
+    font-size: 11px; color: #cbd5e1; font-weight: 700; letter-spacing: 0.5px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    #simaju-app .sim-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 420px) {
+    #simaju-app .sim-grid { grid-template-columns: repeat(2, 1fr); }
+    #simaju-app .sim-icon-wrap { width: 66px; height: 66px; font-size: 32px; }
+  }
+</style>
+</head>
+<body style="background:#f1f5f9; padding:20px;">
+
+<!-- ✅ PASANG KODE INI DI HALAMAN BLOG ANDA -->
+<div id="simaju-app">
+
+  <!-- HEADER -->
+  <div class="sim-header">
+    <div>
+      <div class="sim-brand">
+        <span class="sim-brand-logo">SIMAJU</span>
+        <div class="sim-brand-divider"></div>
+        <div class="sim-brand-sub">Sistem Informasi<br>Manajemen Raja</div>
+      </div>
+    </div>
+    <div class="sim-school">SD Negeri 7 Madurejo — Platform Digital Pendidikan</div>
+    <div class="sim-divider"></div>
+  </div>
+
+  <!-- GRID MENU -->
+  <div class="sim-grid">
+
+    <!-- 1 -->
+    <a href="TEMPEL_LINK_DISINI" target="_blank" rel="noopener noreferrer" class="sim-card cc-green">
+      <div class="sim-icon-wrap">📝</div>
+      <div class="sim-label">Daftar Nilai Murid</div>
+    </a>
+
+    <!-- 2 -->
+    <a href="https://digital7madurejo.github.io/absen/" target="_blank" rel="noopener noreferrer" class="sim-card cc-orange">
+      <div class="sim-icon-wrap">⭐</div>
+      <div class="sim-label">Daftar Hadir Murid</div>
+    </a>
+
+   </div>
+
+  <div class="sim-footer">SIMAJU · SD NEGERI 7 MADUREJO</div>
+
+</div>
+<!-- ✅ AKHIR KODE WIDGET -->
+
+</body>
+</html>
